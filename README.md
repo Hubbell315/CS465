@@ -108,6 +108,9 @@ Run the Angular application:
 ng serve
 ```
 
-## Author
+# Author
 
 Tyler Hubbell
+
+SNHU  
+CS465 Full Stack Development
