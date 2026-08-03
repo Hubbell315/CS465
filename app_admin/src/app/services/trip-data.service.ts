@@ -30,4 +30,10 @@ export class TripDataService {
     console.log('updateTrip');
     return this.http.put<Trip>(this.tripUrl + '/' + formData.code,formData);
   }
+
+  deleteTrip(tripCode: string): Observable<void> {
+    console.log('deleteTrip');
+    return this.http.delete<void>(this.tripUrl + '/' + tripCode);
+  }
+  
 }

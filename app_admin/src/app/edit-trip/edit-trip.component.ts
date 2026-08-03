@@ -76,7 +76,6 @@ export class EditTripComponent implements OnInit {
       });
   }
 
-
   public onSubmit()
   {
     this.submitted = true;
@@ -100,6 +99,25 @@ export class EditTripComponent implements OnInit {
   // get the form short name to access the form fields
   get f() {
     return this.editForm.controls;
+  }
+
+  public deleteTrip()
+  {
+    let tripCode = this.editForm.value.code;
+
+    if(confirm("Are you sure you want to delete this trip?"))
+    {
+      this.tripDataService.deleteTrip(tripCode)
+      .subscribe({
+        next: () => {
+          console.log("Trip deleted");
+          this.router.navigate(['']);
+        },
+        error: (error: any) => {
+          console.log('Error: ' + error);
+        }
+      });
+    }
   }
 
 }

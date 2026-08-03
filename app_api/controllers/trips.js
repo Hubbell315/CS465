@@ -114,9 +114,33 @@ const tripsUpdateTrip = async (req, res) => {
                 .json(q);
         }
 
-    // Uncomment the following line to show results of operation
-    // on the console
-    // console.log(q);
+
+};
+
+// DELETE: /trips/:tripCode - Deletes an existing Trip
+// Regardless of outcome, response must include HTML status code
+// and JSON message to the requesting client
+const tripsDeleteTrip = async (req, res) => {
+
+    // Uncomment for debugging
+    console.log(req.params);
+
+    const q = await Model
+        .findOneAndDelete({ 'code': req.params.tripCode })
+        .exec();
+
+    if (!q) {
+        // Database returned no data
+        return res
+            .status(404)
+            .json({ message: "Trip not found" });
+
+    } else {
+        // Return resulting deleted trip
+        return res
+            .status(200)
+            .json(q);
+    }
 };
 
 
@@ -124,5 +148,6 @@ module.exports = {
     tripsList,
     tripsFindByCode,
     tripsAddTrip,
-    tripsUpdateTrip
+    tripsUpdateTrip,
+    tripsDeleteTrip
 };
