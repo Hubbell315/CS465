@@ -1,5 +1,4 @@
-<!-- <pre {{trips | json}} </pre> -->
-<div class="row">
+<div class="row" *ngIf="isLoggedIn()">
   <button (click)="addTrip()" class="btn btn-info">Add Trip</button>
 </div>
 
